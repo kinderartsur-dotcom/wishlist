@@ -233,7 +233,8 @@ const giftIds = {
  'Flipper Zero':'flipper-zero',
  'Kugoo G4 Max':'kugoo-g4-max',
  'Hanert G-Force RED + RGB':'hanert-g-force-rgb',
- 'Hanert G-Force RGB · Mavix':'hanert-g-force-rgb-mavix'
+ 'Hanert G-Force RGB · Mavix':'hanert-g-force-rgb-mavix',
+ 'Sur-Ron Light Bee 2':'sur-ron-light-bee-2'
 };
 const statusLabels = {available:'🟢 Вільно', reserved:'🟡 Заброньовано', bought:'🔴 Куплено'};
 async function setupReservations(){
@@ -246,8 +247,8 @@ async function setupReservations(){
   else el.classList.add('priority-medium');
  });
  const mainSection = [...document.querySelectorAll('section')].find(s => s.querySelector('.toolbar h2')?.textContent.trim()==='Мій вішлист');
- if(!mainSection) return;
- const mainCards = [...mainSection.querySelectorAll('.grid .card')];
+ const futureSection = [...document.querySelectorAll('section')].find(s => s.querySelector('.toolbar h2')?.textContent.trim()==='Подарунки на майбутнє');
+ const mainCards = [...(mainSection?.querySelectorAll('.grid .card')||[]), ...(futureSection?.querySelectorAll('.grid .card')||[])];
  for(const card of mainCards){
   const name = card.querySelector('h3')?.textContent.trim();
   const id = giftIds[name];
